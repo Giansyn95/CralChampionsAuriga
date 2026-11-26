@@ -4,6 +4,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* Tema scuro di default al primo avvio, applicato prima del primo paint (niente flash chiaro). */
+    (function(){try{var s=localStorage.getItem('cral_theme');document.documentElement.setAttribute('data-theme',s!=='light'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+  </script>
   <!-- CRAL_V23_FRONTEND: fix normalizzazione path Fantacalcio + discovery live completa -->
   <!-- Favicon: icona nella scheda del browser e nei preferiti/segnalibri.
        Usa lo stesso logo del CRAL già presente in immagini/. Se il file
@@ -3327,8 +3331,7 @@ function showErrors(){
    ══════════════════════════════════ */
 function initTheme(){
   const saved=localStorage.getItem('cral_theme');
-  const prefersDark=window.matchMedia('(prefers-color-scheme:dark)').matches;
-  const dark=saved==='dark'||(saved===null&&prefersDark);
+  const dark=saved!=='light'; // default: scuro al primo avvio
   applyTheme(dark,false);
 }
 function applyTheme(dark,save=true){
