@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#eef3f9" />
   <meta name="color-scheme" content="light dark" />
   <script>
-    /* Applica il tema salvato prima del primo paint: niente flash chiaro per chi usa il tema scuro. */
-    (function(){try{var s=localStorage.getItem('cral_theme');var d=s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+    /* Applica il tema salvato prima del primo paint (default: scuro al primo avvio). */
+    (function(){try{var s=localStorage.getItem('cral_theme');var d=s!=='light';
     document.documentElement.setAttribute('data-theme',d?'dark':'light');
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0d1520':'#eef3f9');}catch(e){}})();
   </script>
@@ -607,7 +607,7 @@
 
     function initTheme(){
       const saved = localStorage.getItem('cral_theme');
-      const dark = saved === 'dark' || (saved === null && window.matchMedia('(prefers-color-scheme:dark)').matches);
+      const dark = saved !== 'light'; /* default: scuro al primo avvio */
       applyTheme(dark, false);
     }
     function applyTheme(dark, save = true){
