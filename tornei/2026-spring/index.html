@@ -4,10 +4,6 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>
-    /* Tema scuro di default al primo avvio, applicato prima del primo paint (niente flash chiaro). */
-    (function(){try{var s=localStorage.getItem('cral_theme');document.documentElement.setAttribute('data-theme',s!=='light'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
-  </script>
   <!-- CRAL_V23_FRONTEND: fix normalizzazione path Fantacalcio + discovery live completa -->
   <!-- Favicon: icona nella scheda del browser e nei preferiti/segnalibri.
        Usa lo stesso logo del CRAL già presente in immagini/. Se il file
@@ -105,7 +101,8 @@
     #errorBanner{display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:14px 18px;margin-bottom:14px;color:var(--red);font-weight:600}
     #errorBanner ul{margin:6px 0 0 18px;font-weight:400;font-size:13px}
     /* ── Status ── */
-    .status{font-size:13px;color:#dbeaff;margin-left:auto}
+    .status{font-size:13px;color:#dbeaff;margin-left:auto}.status .ok{color:#8ff0bb}
+    @media(min-width:901px){#tabs{flex-wrap:nowrap;gap:6px;overflow-x:auto}#tabs .tab{flex:1 0 auto;padding:10px 9px;font-size:13px;white-space:nowrap}}
     /* ── Tabs ── */
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
     .tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--blue);transition:background .15s,color .15s;font-family:'Oswald',Arial,Helvetica,sans-serif}
@@ -1958,7 +1955,8 @@
       .wrapped-banner::after{right:52px;top:12px;font-size:22px}
     }
 
-</style>
+  @media(min-width:901px){#statistiche th{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3}#statistiche th *{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#tabs">Vai alla navigazione torneo</a>
@@ -2616,7 +2614,8 @@ function canonicalPlayerInitialName(name){
   }
   return names[0];
 }
-function setStatus(msg,good=false){ const el=document.getElementById('status'); el.innerHTML=good?`<span class="ok">${esc(msg)}</span>`:esc(msg); }
+let statusTimer;
+function setStatus(msg,good=false){ const el=document.getElementById('status'); clearTimeout(statusTimer); el.innerHTML=good?`<span class="ok">${esc(msg)}</span>`:esc(msg); if(msg==='Caricamento dati completato') statusTimer=setTimeout(()=>{el.textContent='';},4000); }
 function cleanLoadErrorName(err){ return String(err||'').split(' — ')[0].trim(); }
 function dataLoadStatus(csvCount){
   const missing=[...new Set(loadErrors.map(cleanLoadErrorName).filter(Boolean))];
@@ -3331,7 +3330,8 @@ function showErrors(){
    ══════════════════════════════════ */
 function initTheme(){
   const saved=localStorage.getItem('cral_theme');
-  const dark=saved!=='light'; // default: scuro al primo avvio
+  const prefersDark=window.matchMedia('(prefers-color-scheme:dark)').matches;
+  const dark=saved==='dark'||(saved===null&&prefersDark);
   applyTheme(dark,false);
 }
 function applyTheme(dark,save=true){
