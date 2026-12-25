@@ -360,7 +360,19 @@
     [data-theme="light"] .card .secondary-btn:hover{background:rgba(255,255,255,.18);border-color:var(--gold)}
     [data-theme="light"] .card .archive-card:hover{border-color:var(--gold)}
     @media(hover:none){[data-theme="light"] .card .archive-card:hover{border-color:var(--line)}}
-  </style>
+      #olderArchiveGrid .archive-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    @media(max-width:760px){
+      #olderArchiveGrid .archive-desc{display:none}
+      .hall-history .hall-edition>summary{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:3px;min-height:60px;padding:10px 12px}
+      .hall-history .hall-edition>summary .hall-edition-top,.hall-history .hall-edition-top>div{display:contents}
+      .hall-history .hall-edition-year{grid-column:1;grid-row:1 / span 2;font-size:23px}
+      .hall-history .hall-edition-name{grid-column:2;grid-row:1;margin:0}
+      .hall-history .hall-edition-right{grid-column:3;grid-row:1 / span 2}
+      .hall-history .hall-peek{grid-column:2;grid-row:2;margin:0}
+      .hall-history .hall-peek span{display:none}
+      .hall-history .hall-edition[open]>summary .hall-peek{display:none}
+    }
+</style>
 </head>
 
 <body>
@@ -752,7 +764,8 @@
     const ARCHIVE_INTRO_DEFAULT = 'Le ultime edizioni in primo piano, lo storico completo a un tocco.';
     const ARCHIVE_INTRO_EMPTY = 'Qui trovi tutte le edizioni concluse del torneo.';
 
-    const OLDER_PAGE = 6;       // edizioni aggiunte a ogni tocco
+    // 12 su desktop riempie griglie da 2, 3 o 4 colonne; 6 su telefono.
+    const OLDER_PAGE = window.matchMedia('(min-width:761px)').matches ? 12 : 6;
     const OLDER_SEARCH_MIN = 7; // da quante edizioni precedenti compare la ricerca
     let olderList = [];
     let olderShown = 0;
