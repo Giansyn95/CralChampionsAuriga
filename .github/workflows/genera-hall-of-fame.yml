@@ -1,0 +1,46 @@
+name: Genera Hall of Fame
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'tornei.json'
+      - 'tornei/**/data/classifica_*.csv'
+      - 'index.html'
+      - 'tools/genera_hall_of_fame.js'
+      - '.github/workflows/genera-hall-of-fame.yml'
+  workflow_dispatch:
+
+# Stesso lock degli altri workflow che scrivono dati sul repository.
+concurrency:
+  group: cral-generated-data-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Genera e pubblica hall_of_fame.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Se il branch avanza durante il push, rigenera sull'ultimo commit.
+          for tentativo in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            node tools/genera_hall_of_fame.js
+            git add hall_of_fame.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Aggiorna Hall of Fame"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          exit 1
