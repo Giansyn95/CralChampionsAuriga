@@ -128,11 +128,11 @@
     .older-more{display:flex;margin:14px auto 0}
     @media(max-width:760px){
       #olderArchiveGrid{gap:8px}
-      #olderArchiveGrid .archive-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px;min-height:64px;padding:12px 36px 12px 14px}
+      #olderArchiveGrid .archive-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;column-gap:14px;row-gap:5px;min-height:64px;padding:12px 36px 12px 14px}
       #olderArchiveGrid .archive-top{display:contents}
-      #olderArchiveGrid .archive-year{grid-column:1;grid-row:1;font-size:24px}
+      #olderArchiveGrid .archive-year{grid-column:1;grid-row:1 / span 2;font-size:24px}
       #olderArchiveGrid .archive-title{grid-column:2;grid-row:1;font-size:19px;overflow-wrap:anywhere}
-      #olderArchiveGrid .archive-state{grid-column:3;grid-row:1}
+      #olderArchiveGrid .archive-state{grid-column:2;grid-row:2}
       #olderArchiveGrid .archive-desc{display:none}
       #olderArchiveGrid .archive-arrow{top:50%;bottom:auto;right:14px;transform:translateY(-50%)}
       .older-more{width:100%}
@@ -776,7 +776,7 @@
       const left = list.length - olderShown;
       const more = document.getElementById('olderMoreBtn');
       more.hidden = left === 0;
-      more.textContent = left === 1 ? "Mostra l'ultima edizione" : `Mostra altre ${Math.min(left, OLDER_PAGE)} (${left} rimaste)`;
+      more.textContent = left === 1 ? "Mostra l'ultima edizione" : `Mostra altre ${Math.min(left, OLDER_PAGE)}`;
 
       const searching = document.getElementById('olderSearch').value.trim() !== '';
       document.getElementById('olderStatus').textContent = !searching ? '' :
